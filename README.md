@@ -15,8 +15,8 @@ Offline-first Windows POS for Chinese restaurants — one program, no cloud, no 
 ## 快速开始
 
 1. **系统要求**：Windows 10 / 11（64 位）
-2. **下载**：点击本页绿色 **Code → Download ZIP**，解压到任意文件夹
-3. **运行**：打开 `release` 文件夹，双击 **`免费收银系统自配版-2.0.0-便携版.exe`**（约 68 MB，免安装；也可使用 `免费收银系统自配版-2.0.0-安装版.exe` 安装到桌面）
+2. **下载**：到 [Releases](https://github.com/yoyoandjojo/free-pos-custom/releases) 直接下载安装包（推荐）；或点击本页绿色 **Code → Download ZIP**，解压到任意文件夹
+3. **运行**：双击 **`FreePOS-Custom-2.0.0-portable.exe`**（便携版，约 68 MB，免安装；ZIP 用户在 `release` 文件夹内；也可使用 `FreePOS-Custom-2.0.0-setup.exe` 安装到桌面）
 4. **首次运行**：Windows 若提示「已保护你的电脑」→ 点击 *更多信息 → 仍要运行*；防火墙提示 → 允许 *专用网络*（仅单机使用可直接取消）
 5. **登录**：默认店长 PIN `1234`，登录后按 **开箱向导 · 5 步上线** 填写门店信息、菜单、支付、打印机等配置即可开始收银
 
@@ -43,9 +43,9 @@ Offline-first Windows POS for Chinese restaurants — one program, no cloud, no 
 ```
 .
 ├── release/                       ← 发布产物（普通用户只需要这里的文件）
-│   ├── 免费收银系统自配版-2.0.0-便携版.exe    ← 免安装，双击即用（推荐）
-│   ├── 免费收银系统自配版-2.0.0-安装版.exe    ← Windows 安装向导，创建桌面快捷方式
-│   └── 自检报告-2.0.0.json          ← 打包后程序自检结果（41 项）
+│   ├── FreePOS-Custom-2.0.0-portable.exe   ← 便携版：免安装，双击即用（推荐）
+│   ├── FreePOS-Custom-2.0.0-setup.exe      ← 安装版：Windows 安装向导，创建桌面快捷方式
+│   └── selftest-report-2.0.0.json          ← 打包后程序自检结果（41 项）
 ├── 用户操作说明.pdf / .md          ← 完整的用户操作说明（配置、启动、FAQ、数据说明）
 ├── LICENSE                        ← MIT 开源许可证
 ├── index.html                     ← 收银主界面
@@ -116,7 +116,7 @@ npm run selftest     # 程序自检（临时数据目录，不触碰正式数据
 ### 打包
 
 ```bash
-npm run dist         # 产出 dist/免费收银系统自配版-<版本>-便携版.exe 与 安装版.exe
+npm run dist         # 产出 dist/FreePOS-Custom-<版本>-portable.exe（便携版）与 -setup.exe（安装版）
 npm run pack         # 仅生成 dist/win-unpacked/ 免安装目录
 ```
 
