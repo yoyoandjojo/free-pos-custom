@@ -1,0 +1,81 @@
+{
+  "name": "free-pos-custom",
+  "productName": "免费收银系统自配版",
+  "version": "2.0.0",
+  "description": "免费收银系统自配版 · 重餐版（Windows 桌面收银 + 门店同步服务 + 手机员工端 + 扫码点餐 H5 + 出品/叫号大屏 + 储值卡充值/抵扣/短信通知/消费记录/专项统计）",
+  "main": "electron/main.js",
+  "author": "免费收银系统自配版 Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yoyoandjojo/free-pos-custom.git"
+  },
+  "homepage": "https://github.com/yoyoandjojo/free-pos-custom#readme",
+  "bugs": {
+    "url": "https://github.com/yoyoandjojo/free-pos-custom/issues"
+  },
+  "scripts": {
+    "start": "electron .",
+    "selftest": "electron . --selftest",
+    "serve": "node electron/server.js",
+    "test:e2e": "node scripts/e2e-sync-test.js",
+    "dist": "electron-builder --win",
+    "pack": "electron-builder --win --dir",
+    "docs:pdf": "electron scripts/export-docs-pdf.js"
+  },
+  "dependencies": {
+    "iconv-lite": "^0.6.3",
+    "qrcode": "^1.5.4",
+    "ws": "^8.23.3"
+  },
+  "devDependencies": {
+    "electron": "^31.7.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.freepos.custom",
+    "productName": "免费收银系统自配版",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "assets/**",
+      "js/**",
+      "electron/**",
+      "h5/**",
+      "mobile/**",
+      "screen/**",
+      "package.json"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-安装版.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "免费收银系统自配版"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-便携版.${ext}"
+    }
+  }
+}

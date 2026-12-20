@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src *">
+<title>免费收银系统自配版 · 重餐版（MVP）</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<!-- ===== 登录 ===== -->
+<div id="loginView" class="login-view">
+  <div class="login-card">
+    <div class="brand">
+      <div class="logo">龙</div>
+      <div>
+        <h1>免费收银系统自配版 · 重餐版</h1>
+        <p id="loginStoreName">未配置门店</p>
+      </div>
+    </div>
+    <p class="login-tip">请输入工号 PIN 登录（店长 1234 · 收银员 0000）</p>
+    <div class="pin-display" id="pinDisplay"><i></i><i></i><i></i><i></i></div>
+    <div class="pin-pad" id="pinPad"></div>
+    <div class="login-foot">
+      <button class="btn ghost" data-pin="C">清空</button>
+      <button class="btn ghost" data-pin="B">退格</button>
+    </div>
+    <div class="login-meta">
+      <span id="loginNet" class="dot-pill"><i class="dot on"></i>在线</span>
+      <span id="loginVer">v1.0.0 · 私有化部署 · 门店同步</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 主应用 ===== -->
+<div id="appView" class="app hidden">
+  <header class="topbar">
+    <div class="tb-left">
+      <div class="logo sm">龙</div>
+      <div>
+        <div class="store-name" id="tbStoreName">门店</div>
+        <div class="tb-sub"><span id="tbShift">班次 -</span> · <span id="tbCashier">收银员 -</span></div>
+      </div>
+    </div>
+    <div class="tb-center">
+      <span class="net-pill" id="netPill"><i class="dot on"></i>在线</span>
+      <span class="net-pill" id="syncPill">待同步 0</span>
+      <span class="net-pill" id="tbClock">--:--:--</span>
+    </div>
+    <div class="tb-right">
+      <button class="tb-btn" id="btnReserve">预订 <b id="cntReserve">0</b></button>
+      <button class="tb-btn" id="btnQueue">排队叫号 <b id="cntQueue">0</b></button>
+      <button class="tb-btn" id="btnHold">挂单 <b id="cntHold">0</b></button>
+      <button class="tb-btn" id="btnShift">交班</button>
+      <button class="tb-btn" id="btnAdmin">管理端</button>
+      <button class="tb-btn danger" id="btnLogout">退出</button>
+    </div>
+  </header>
+
+  <main class="pos-main" id="posMain">
+    <!-- 左：区域与桌台 -->
+    <aside class="col-left">
+      <div class="area-tabs" id="areaTabs"></div>
+      <div class="table-grid" id="tableGrid"></div>
+      <div class="table-legend">
+        <span><i class="lg idle"></i>空闲</span>
+        <span><i class="lg dining"></i>用餐</span>
+        <span><i class="lg reserved"></i>预订</span>
+        <span><i class="lg clearing"></i>待清台</span>
+      </div>
+    </aside>
+
+    <!-- 中：当前订单 -->
+    <section class="col-center">
+      <div class="order-head" id="orderHead">
+        <div class="oh-empty">请选择桌台，或点击「开台」开始新订单</div>
+      </div>
+      <div class="order-items" id="orderItems"></div>
+      <div class="order-foot">
+        <div class="of-row">
+          <span>菜品数 <b id="sumQty">0</b></span>
+          <span>优惠 <b id="sumDiscount">¥0.00</b></span>
+          <span class="total">应收 <b id="sumTotal">¥0.00</b></span>
+        </div>
+        <div class="of-btns">
+          <button class="btn ghost sm" id="btnAddMore" disabled>加菜</button>
+          <button class="btn ghost sm" id="btnKot" disabled>后厨分单</button>
+          <button class="btn ghost sm" id="btnTransfer" disabled>转台/并台</button>
+          <button class="btn ghost sm" id="btnHoldCurrent" disabled>挂单</button>
+          <button class="btn ghost sm" id="btnClearTable" disabled>清台</button>
+          <button class="btn primary" id="btnCheckout" disabled>结账 (F9)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右：菜品 -->
+    <section class="col-right">
+      <div class="menu-top">
+        <input id="dishSearch" class="search" placeholder="搜索菜品 / 拼音首字母">
+        <button class="btn ghost sm" id="btnOpenTable">开台</button>
+      </div>
+      <div class="cat-tabs" id="catTabs"></div>
+      <div class="dish-grid" id="dishGrid"></div>
+    </section>
+  </main>
+</div>
+
+<!-- ===== 弹窗容器 ===== -->
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toast-root"></div>
+<div id="printRoot" class="print-root"></div>
+
+<script src="js/data.js"></script>
+<script src="js/shared-ops.js"></script>
+<script src="js/store.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/kot.js"></script>
+<script src="js/pos.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/sv-ui.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>

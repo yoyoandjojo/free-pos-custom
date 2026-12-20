@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>出品看板</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src *">
+  <link rel="stylesheet" href="/screen/screen.css">
+</head>
+<body class="scr-body">
+  <div id="scr">
+    <header class="scr-head">
+      <div class="scr-store" id="kStore">出品看板</div>
+      <div class="scr-clock" id="kClock">--:--:--</div>
+    </header>
+    <div class="kit-wrap">
+      <div class="kit-toolbar">
+        <div class="t">订单 <b id="kOrders">0</b></div>
+        <div class="t">待出菜品 <b id="kItems">0</b></div>
+        <div class="kit-tabs" id="kTabs"></div>
+      </div>
+      <div class="kit-grid" id="kGrid"></div>
+      <div class="kit-foot"><span>点击菜品即可划菜（再点取消）· 加菜 / 规格做法 / 忌口 / 备注自动显示 · 超时 20 分钟红色闪烁</span><span class="kit-timer" id="kStat"></span></div>
+    </div>
+  </div>
+  <div id="scrToast" class="scr-toast"></div>
+  <script src="/screen/kitchen.js"></script>
+</body>
+</html>

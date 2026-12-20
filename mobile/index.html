@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0d1424">
+  <title>员工端 · 龙凤餐正</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src *">
+  <link rel="stylesheet" href="/mobile/app.css">
+</head>
+<body>
+  <!-- 手机版员工端：与桌面收银端共用 Store/Sync 数据层（js/ 目录），功能对等、实时同步 -->
+  <div id="m"></div>
+  <div id="mSheet"></div>
+  <div id="mToast" class="m-toast"></div>
+  <script src="/js/data.js"></script>
+  <script src="/mobile/kind.js"></script>
+  <script src="/js/shared-ops.js"></script>
+  <script src="/js/store.js"></script>
+  <script src="/js/sync.js"></script>
+  <script src="/js/kot.js"></script>
+  <script src="/mobile/app.js"></script>
+  <script src="/mobile/app-ext.js"></script>
+  <script src="/mobile/app-sv.js"></script>
+</body>
+</html>

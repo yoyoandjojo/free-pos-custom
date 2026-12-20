@@ -1,0 +1,293 @@
+{
+  "time": "2026-12-20T00:01:24.913Z",
+  "app": {
+    "version": "2.0.0",
+    "electron": "31.7.7",
+    "platform": "win32",
+    "isPackaged": true
+  },
+  "checks": [
+    {
+      "name": "页面加载",
+      "ok": true,
+      "level": "fail",
+      "detail": "index.html did-finish-load"
+    },
+    {
+      "name": "渲染进程桥接(window.desktop)",
+      "ok": true,
+      "level": "fail",
+      "detail": "isDesktop=true"
+    },
+    {
+      "name": "数据层与登录页",
+      "ok": true,
+      "level": "fail",
+      "detail": "免费收银系统自配版 · 重餐版（MVP）"
+    },
+    {
+      "name": "系统打印机枚举",
+      "ok": true,
+      "level": "fail",
+      "detail": "6 台：导出为WPS PDF / Microsoft XPS Document Writer / Microsoft Print to PDF / Fax / Canon MG3600 series HTTP / Canon MG3600 series"
+    },
+    {
+      "name": "小票模板打印渲染(80mm PDF)",
+      "ok": true,
+      "level": "fail",
+      "detail": "58.4 KB → C:\\Users\\admin\\Desktop\\ppt调整\\重餐收银系统MVP\\dist\\sl_receipt_preview.pdf"
+    },
+    {
+      "name": "后厨打印机 热菜 192.168.1.202:9100",
+      "ok": false,
+      "level": "warn",
+      "detail": "连接超时（1500ms），请检查打印机 IP 与网络"
+    },
+    {
+      "name": "后厨打印机 凉菜 192.168.1.203:9100",
+      "ok": false,
+      "level": "warn",
+      "detail": "连接超时（1500ms），请检查打印机 IP 与网络"
+    },
+    {
+      "name": "后厨打印机 海鲜 192.168.1.204:9100",
+      "ok": false,
+      "level": "warn",
+      "detail": "连接超时（1500ms），请检查打印机 IP 与网络"
+    },
+    {
+      "name": "后厨打印机 酒水 192.168.1.207:9100",
+      "ok": false,
+      "level": "warn",
+      "detail": "连接超时（1500ms），请检查打印机 IP 与网络"
+    },
+    {
+      "name": "同步服务 HTTP 健康",
+      "ok": true,
+      "level": "fail",
+      "detail": "port 8787 lan 10.252.181.136"
+    },
+    {
+      "name": "桌面端 WebSocket 实时同步",
+      "ok": true,
+      "level": "fail",
+      "detail": "{\"mode\":\"server\",\"connected\":true,\"rev\":1,\"clients\":0,\"clientList\":[],\"url\":\"http://10.252.181.136:8787\",\"localUrl\":\"http://127.0.0.1:8787\",\"pushes\":1,\"latency\":36,\"error\":\"\",\"offline\":false,\"pendingPush\":false,\"terminal\":\"桌面端 · Windows ·  1920×1080 · jypi\",\"lastEvent\":null}"
+    },
+    {
+      "name": "服务端已持有门店数据",
+      "ok": true,
+      "level": "fail",
+      "detail": "tables=15"
+    },
+    {
+      "name": "扫码点餐下单(H5→服务端)",
+      "ok": true,
+      "level": "fail",
+      "detail": "{\"ok\":true,\"orderId\":\"o_mxv2zhbnbj4gx\",\"no\":\"A01-005\",\"added\":1,\"append\":false,\"total\":48,\"printed\":{\"ok\":false,\"okCount\":0,\"total\":1,\"results\":[{\"dept\":\"热菜\",\"ip\":\"192.168.1.202\",\"ok\":false,\"error\":\"连接超时（3000ms），请检查打印机 IP 与网络\"}],\"depts\":[]}}"
+    },
+    {
+      "name": "扫码订单直入制作流程",
+      "ok": true,
+      "level": "fail",
+      "detail": "A01-005 kotPrinted=true"
+    },
+    {
+      "name": "扫码订单触发后厨自动打印",
+      "ok": true,
+      "level": "fail",
+      "detail": "[{\"dept\":\"热菜\",\"ip\":\"192.168.1.202\",\"ok\":false,\"error\":\"连接超时（3000ms），请检查打印机 IP 与网络\"}]"
+    },
+    {
+      "name": "扫码订单实时广播至收银端",
+      "ok": true,
+      "level": "fail",
+      "detail": "{\"scanOrders\":1,\"dining\":4,\"hasTbl\":true}"
+    },
+    {
+      "name": "桌台专属二维码已生成",
+      "ok": true,
+      "level": "fail",
+      "detail": "tables=true"
+    },
+    {
+      "name": "排队叫号全流程(取号/叫号/重排)",
+      "ok": true,
+      "level": "fail",
+      "detail": "A001 → 叫号 A001 → 重排 waiting"
+    },
+    {
+      "name": "大屏叫号数据接口",
+      "ok": true,
+      "level": "fail",
+      "detail": "请小桌 0 0 1 号，到前台入座"
+    },
+    {
+      "name": "储值卡档位规则配置与开户充值(赠送到账)",
+      "ok": true,
+      "level": "fail",
+      "detail": "tiers=4 bonus=50 balance=350（充值前 未开户）"
+    },
+    {
+      "name": "储值卡抵扣结单(原子扣减+支付明细+流水)",
+      "ok": true,
+      "level": "fail",
+      "detail": "total=96 balance=254"
+    },
+    {
+      "name": "消费短信文案(消费金额/剩余额度/时间)",
+      "ok": true,
+      "level": "fail",
+      "detail": "【免费收银系统自配版】您于2026-12-20 08:01:46 使用储值卡消费96.00元，储值卡剩余可用额度254.00元。感谢惠顾，欢迎再次光临！"
+    },
+    {
+      "name": "短信通知已发送(mock 网关，与流水同库可追溯)",
+      "ok": true,
+      "level": "fail",
+      "detail": "{\"status\":\"sent\",\"attempts\":0,\"msgId\":\"sl_mxv2zrl7a3zc9\",\"provider\":\"mock\",\"at\":\"2026-12-20 08:01:46\",\"error\":\"\",\"content\":\"【免费收银系统自配版】您于2026-12-20 08:01:46 使用储值卡消费96.00元，储值卡剩余可用额度254.00元。感谢惠顾，欢迎再次光临！\"}"
+    },
+    {
+      "name": "异常提示(重复结算/未开户/手机号格式)与退款回充",
+      "ok": true,
+      "level": "fail",
+      "detail": "订单当前为「已支付」状态，不能重复结算 | 该手机号未绑定储值卡，请先开户充值 | 手机号格式不正确，请输入 11 位手机号 | balance=350"
+    },
+    {
+      "name": "储值卡专项统计(总余额/新增储值/扣减/消费笔数/等级占比/门店维度)：合计与流水、账户一致，支持时间·门店筛选",
+      "ok": true,
+      "level": "fail",
+      "detail": "{\"cards\":1,\"balance\":350,\"recharge\":300,\"deduct\":96,\"consumes\":1,\"share\":100,\"byStore\":1}"
+    },
+    {
+      "name": "储值卡数据校验：账户累计 ≡ 流水合计 ≡ 报表合计，全部通过",
+      "ok": true,
+      "level": "fail",
+      "detail": "{\"ok\":true,\"cards\":1,\"logs\":3,\"issues\":0}"
+    },
+    {
+      "name": "校验能发现问题并可修复(模拟账户被改坏→校验列出问题→修复按流水重算)",
+      "ok": true,
+      "level": "fail",
+      "detail": "issues=[{\"cardId\":\"sv_mxv2zmxt5plcn\",\"cardNo\":\"880000000160\",\"phone\":\"13900000099\",\"msg\":\"余额 351.00 ≠ 流水推算 350.00\"},{\"cardId\":\"sv_mxv2zmxt5plcn\",\"cardNo\":\"880000000160\",\"phone\":\"13900000099\",\"msg\":\"消费笔数 2 ≠ 流水笔数 1\"}] fixed=2"
+    },
+    {
+      "name": "桌台二维码生成(PNG)",
+      "ok": true,
+      "level": "fail",
+      "detail": "2115 bytes"
+    },
+    {
+      "name": "页面/资源可访问 /h5/index.html",
+      "ok": true,
+      "level": "fail",
+      "detail": "200 795 bytes"
+    },
+    {
+      "name": "页面/资源可访问 /mobile/index.html",
+      "ok": true,
+      "level": "fail",
+      "detail": "200 1217 bytes"
+    },
+    {
+      "name": "页面/资源可访问 /screen/queue.html",
+      "ok": true,
+      "level": "fail",
+      "detail": "200 1204 bytes"
+    },
+    {
+      "name": "页面/资源可访问 /screen/kitchen.html",
+      "ok": true,
+      "level": "fail",
+      "detail": "200 1226 bytes"
+    },
+    {
+      "name": "页面/资源可访问 /js/shared-ops.js",
+      "ok": true,
+      "level": "fail",
+      "detail": "200 47301 bytes"
+    },
+    {
+      "name": "扫码入口 /q/<桌台码> 跳转",
+      "ok": true,
+      "level": "fail",
+      "detail": "HTTP 302"
+    },
+    {
+      "name": "审计日志哈希链校验",
+      "ok": true,
+      "level": "fail",
+      "detail": "count=12 {\"ok\":true,\"count\":12}"
+    },
+    {
+      "name": "页面运行无错误 /mobile/index.html",
+      "ok": true,
+      "level": "fail",
+      "detail": "ready=true"
+    },
+    {
+      "name": "手机端已接入 WebSocket",
+      "ok": true,
+      "level": "fail",
+      "detail": "在线终端 2"
+    },
+    {
+      "name": "页面运行无错误 /h5/index.html",
+      "ok": true,
+      "level": "fail",
+      "detail": "ready=true"
+    },
+    {
+      "name": "页面运行无错误 /screen/queue.html",
+      "ok": true,
+      "level": "fail",
+      "detail": "ready=true"
+    },
+    {
+      "name": "页面运行无错误 /screen/kitchen.html",
+      "ok": true,
+      "level": "fail",
+      "detail": "ready=true"
+    },
+    {
+      "name": "控制台无错误",
+      "ok": true,
+      "level": "fail",
+      "detail": ""
+    }
+  ],
+  "printers": [
+    "导出为WPS PDF",
+    "Microsoft XPS Document Writer",
+    "Microsoft Print to PDF",
+    "Fax",
+    "Canon MG3600 series HTTP",
+    "Canon MG3600 series"
+  ],
+  "sync": {
+    "url": "http://10.252.181.136:8787",
+    "port": 8787,
+    "lanIp": "10.252.181.136",
+    "clients": [
+      {
+        "id": "c1",
+        "kind": "desktop",
+        "name": "",
+        "terminal": "桌面端 · Windows ·  1920×1080 · jypi",
+        "at": "2026-12-20 08:01:25"
+      },
+      {
+        "id": "c4",
+        "kind": "screen",
+        "name": "出品看板",
+        "terminal": "大屏",
+        "at": "2026-12-20 08:01:53"
+      }
+    ]
+  },
+  "warnings": [
+    "后厨打印机 热菜 192.168.1.202:9100：连接超时（1500ms），请检查打印机 IP 与网络",
+    "后厨打印机 凉菜 192.168.1.203:9100：连接超时（1500ms），请检查打印机 IP 与网络",
+    "后厨打印机 海鲜 192.168.1.204:9100：连接超时（1500ms），请检查打印机 IP 与网络",
+    "后厨打印机 酒水 192.168.1.207:9100：连接超时（1500ms），请检查打印机 IP 与网络"
+  ],
+  "ok": true
+}

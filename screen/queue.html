@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>排队叫号大屏</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src *">
+  <link rel="stylesheet" href="/screen/screen.css">
+</head>
+<body class="scr-body">
+  <div id="scr">
+    <header class="scr-head">
+      <div class="scr-store" id="qStore">排队叫号</div>
+      <div class="scr-clock" id="qClock">--:--:--</div>
+    </header>
+    <main class="scr-main">
+      <section class="scr-now">
+        <div class="scr-label">现在呼叫</div>
+        <div class="scr-no" id="qNo">---</div>
+        <div class="scr-meta" id="qMeta">请到前台取号</div>
+      </section>
+      <aside class="scr-side">
+        <div class="scr-label">等待叫号</div>
+        <div class="scr-next" id="qNext"></div>
+      </aside>
+    </main>
+    <footer class="scr-foot" id="qFoot"></footer>
+  </div>
+  <div id="scrToast" class="scr-toast"></div>
+  <script src="/js/shared-ops.js"></script>
+  <script src="/screen/queue.js"></script>
+</body>
+</html>
